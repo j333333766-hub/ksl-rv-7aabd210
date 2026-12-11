@@ -3187,7 +3187,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
         /* v7: 성우가 읽는 문장을 보기 위에 쓰고, 답 자리는 빈칸(성우는 답까지 읽는다 — 11/25 장미정) */
         const qc = ear(put(c.sc, 'card qcard', '', 'left:110px;top:150px;width:1060px;min-height:136px;height:auto;padding:16px 30px;box-sizing:border-box;background:#e8f1fb;justify-content:center;gap:18px'), '#e3f1e7', '#d0e1f2');
         const lb = lisBtn('문장 듣기'); qc.appendChild(lb);
-        const lq = put(qc, 'lqline' + (line.join('').replace(/<[^>]+>/g, '').length > 38 ? ' long' : ''), `<span>${line[0]}</span><span style="display:inline-flex;align-items:center;gap:12px;white-space:nowrap;vertical-align:middle;margin-left:12px"><span class="blank" aria-label="빈칸"></span><span>${line[1]}</span></span>`);
+        const lq = put(qc, 'lqline long',   /* 12/11: 듣고 고르기 문장 글자 크기 모두 같게 */ `<span>${line[0]}</span><span style="display:inline-flex;align-items:center;gap:12px;white-space:nowrap;vertical-align:middle;margin-left:12px"><span class="blank" aria-label="빈칸"></span><span>${line[1]}</span></span>`);
         const qbl = $('.blank', lq);
         lb.onclick = safe(() => c.say([clip], lb));
         const A2 = words.indexOf(ans);
